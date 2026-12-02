@@ -1,6 +1,20 @@
+<div align="center">
+
 # POC — Tomato Architecture avec Quarkus
 
-Le même projet que [la version hexagonale Quarkus](../poc-hexa-quarkus) — mêmes règles métier, même
+*Les mêmes règles métier que le POC hexagonal, rangées selon la tomato architecture : deux façons opposées d'organiser le même code.*
+
+[![Quarkus](https://img.shields.io/badge/Quarkus-3.39-4695EB?style=flat-square&logo=quarkus&logoColor=white)](https://quarkus.io)
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![Tomato Architecture](https://img.shields.io/badge/Tomato%20Architecture-E7382C?style=flat-square)](https://tomato-architecture.github.io/)
+
+[Ce que ça change](#ce-que-dit-tomato-et-ce-que-ça-change-ici) • [Les quatre décisions](#les-quatre-décisions-qui-portent-la-différence) • [Lancer la démo](#lancer-la-démo) • [Tests](#tests) • [Organisation](#organisation)
+
+</div>
+
+Le même projet que [la version hexagonale Quarkus](https://github.com/xPiston/poc-hexa-quarkus) — mêmes règles métier, même
 API, même frontend React — mais organisé selon la [tomato
 architecture](https://tomato-architecture.github.io/) de Siva Prasad Reddy au lieu de ports et
 adapters.
@@ -106,15 +120,17 @@ choix nommés par la page [Recommendations](https://tomato-architecture.github.i
 de tomato. Ce POC les suit à la lettre, pour que la comparaison porte sur l'architecture et pas
 sur un désaccord d'outillage.
 
-## Lancer
+## Lancer la démo
 
 ```bash
 docker compose up --build
 ```
 
-- API : http://localhost:8100
-- Front : http://localhost:5180
-- Mails (Mailpit) : http://localhost:8030
+| Service | URL |
+| --- | --- |
+| API | http://localhost:8100 |
+| Front | http://localhost:5180 |
+| Mails (Mailpit) | http://localhost:8030 |
 
 Comptes de démo (mot de passe `password`) : `alice@booking.test`, `bob@booking.test`,
 `carol@booking.test`.
@@ -150,7 +166,7 @@ automatiquement et reçoit un mail, visible dans Mailpit.
 le comportement des POC hexagonaux, qu'on garde à l'identique pour que la comparaison reste
 honnête. Pour rejouer le scénario : `docker compose down -v && docker compose up`.
 
-## Développement local (sans Docker)
+## Développement local
 
 ```bash
 ./mvnw quarkus:dev
@@ -242,3 +258,4 @@ Deux endroits où tomato laisse le choix et où j'ai décidé seul, en expliquan
 - [poc-hexa-go](https://github.com/xPiston/poc-hexa-go) — Go
 - [poc-hexa-adonis](https://github.com/xPiston/poc-hexa-adonis) — TypeScript / AdonisJS
 - [poc-hexa-laravel](https://github.com/xPiston/poc-hexa-laravel) — l'original, PHP / Laravel
+- [poc-hexa-laravel-rust](https://github.com/xPiston/poc-hexa-laravel-rust) — Rust / Laravel for Rust, avec un front Inertia
